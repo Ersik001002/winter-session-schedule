@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Расписание зимней сессии</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d0b1a; --bg2:#15122b; --card:#1b1738; --card2:#221d47;
+  --line:rgba(255,255,255,.08); --text:#f3f1ff; --mute:#9d99c4;
+  --acc:#b6ff5c; --acc2:#8b7bff; --hot:#ff6b8a; --ok:#3ddc97;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:var(--text);
+  background:
+    radial-gradient(900px 500px at 85% -10%,rgba(139,123,255,.28),transparent 60%),
+    radial-gradient(700px 500px at -10% 10%,rgba(182,255,92,.10),transparent 60%),
+    var(--bg);
+  min-height:100vh;
+  padding:max(20px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(40px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));
+}
+.wrap{max-width:720px;margin:0 auto}
+header{padding:12px 4px 22px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);font-weight:700}
+h1{font-family:'Unbounded',sans-serif;font-weight:700;font-size:clamp(26px,6.5vw,38px);line-height:1.1;margin-top:8px}
+.sub{color:var(--mute);margin-top:10px;font-size:15px}
+.hero{
+  position:relative;overflow:hidden;border-radius:26px;padding:22px;
+  background:linear-gradient(135deg,#2a2060 0%,#1b1738 55%,#17321f 130%);
+  border:1px solid rgba(182,255,92,.25);
+  box-shadow:0 20px 60px -20px rgba(139,123,255,.55);
+}
+.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;
+  background:radial-gradient(circle,rgba(182,255,92,.35),transparent 65%);}
+.hero .tag{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 0 rgba(182,255,92,.7);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(182,255,92,0)}100%{box-shadow:0 0 0 0 rgba(182,255,92,0)}}
+.hero h2{font-family:'Unbounded',sans-serif;font-size:clamp(24px,6vw,34px);margin:12px 0 4px;position:relative;z-index:1}
+.hero .when{color:#d6d2ff;font-weight:600;position:relative;z-index:1}
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px;position:relative;z-index:1}
+.count div{background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:16px;padding:12px 4px;text-align:center}
+.count b{display:block;font-family:'Unbounded',sans-serif;font-size:clamp(20px,5.5vw,28px);font-variant-numeric:tabular-nums}
+.count span{font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.08em}
+.hero.today{border-color:var(--hot)}
+.hero.today .tag{color:var(--hot)}
+.hero.today .dot{background:var(--hot)}
+.prog{margin:22px 2px 8px}
+.prog-top{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);font-weight:600;margin-bottom:8px}
+.bar{height:10px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--acc2),var(--acc));transition:width .6s ease}
+h3.sec{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:26px 4px 12px}
+.list{display:grid;gap:12px;position:relative}
+.item{
+  display:grid;grid-template-columns:76px 1fr auto;gap:14px;align-items:center;
+  background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px;
+  transition:transform .15s,border-color .15s,opacity .2s;
+}
+.item:active{transform:scale(.99)}
+.date{text-align:center;border-radius:16px;padding:10px 0;background:var(--card2);border:1px solid var(--line)}
+.date .d{font-family:'Unbounded',sans-serif;font-size:26px;font-weight:700;line-height:1}
+.date .m{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--mute);margin-top:5px}
+.date .w{font-size:11px;font-weight:800;color:var(--acc);margin-top:6px;text-transform:uppercase}
+.info h4{font-size:18px;font-weight:800;line-height:1.2}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.chip{font-size:13px;font-weight:700;padding:5px 10px;border-radius:99px;background:rgba(255,255,255,.07);color:#e8e5ff;white-space:nowrap}
+.chip.time{background:rgba(182,255,92,.14);color:var(--acc)}
+.chip.room{background:rgba(139,123,255,.18);color:#cfc8ff}
+.left{font-size:12px;color:var(--mute);margin-top:8px;font-weight:600}
+.check{
+  width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.2);background:transparent;
+  color:transparent;cursor:pointer;display:grid;place-items:center;transition:.2s;flex:none
+}
+.check svg{width:22px;height:22px}
+.check:hover{border-color:var(--ok)}
+.item.done{opacity:.55}
+.item.done .check{background:var(--ok);border-color:var(--ok);color:#06251a}
+.item.done h4{text-decoration:line-through;text-decoration-color:rgba(255,255,255,.35)}
+.item.next{border-color:rgba(182,255,92,.55);box-shadow:0 0 0 1px rgba(182,255,92,.25),0 14px 40px -18px rgba(182,255,92,.4)}
+.item.next .date{background:linear-gradient(160deg,#2f2870,#221d47)}
+.item.past{opacity:.5}
+.badge{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;padding:4px 9px;border-radius:99px}
+.badge.next{background:var(--acc);color:#1a2a00}
+.badge.today{background:var(--hot);color:#2a0010}
+.badge.past{background:rgba(255,255,255,.1);color:var(--mute)}
+.actions{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+button.btn{font:inherit;font-weight:700;font-size:14px;padding:12px 18px;border-radius:14px;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--text)}
+button.btn:hover{border-color:var(--acc2)}
+.note{color:var(--mute);font-size:13px;margin-top:16px;line-height:1.5}
+.toast{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translate(-50%,30px);opacity:0;background:var(--acc);color:#1a2a00;padding:10px 16px;border-radius:99px;font-weight:800;font-size:14px;transition:.25s;pointer-events:none}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.empty{text-align:center;padding:10px 0 4px}
+.empty .big{font-size:44px}
+@media(max-width:420px){
+  .item{grid-template-columns:64px 1fr;}
+  .item .check{grid-column:1 / -1;width:100%;border-radius:14px;height:42px;font-size:14px;font-weight:700;color:var(--mute);gap:8px}
+  .item .check::after{content:"Отметить как сданный";}
+  .item.done .check::after{content:"Сдано";}
+  .item.done .check{color:#06251a}
+  .check svg{display:none}
+  .info h4{font-size:16px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Зимняя сессия · 2026</div>
+    <h1>Расписание экзаменов</h1>
+    <p class="sub">14–23 декабря · 5 экзаменов</p>
+  </header>
+  <section id="hero"></section>
+  <div class="prog">
+    <div class="prog-top"><span id="progText">Прогресс</span><span id="progPct">0%</span></div>
+    <div class="bar"><i id="progBar"></i></div>
+  </div>
+  <h3 class="sec">Все экзамены</h3>
+  <div class="list" id="list"></div>
+  <div class="actions">
+    <button class="btn" id="copy">Скопировать расписание</button>
+    <button class="btn" id="reset">Сбросить отметки</button>
+  </div>
+  <p class="note">Нажми на кружок справа от экзамена, чтобы отметить его сданным. Отметки сохраняются в этом браузере.</p>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const YEAR = 2026;
+const EXAMS = [
+  {id:'eco',   name:'Экология и ПКП', rooms:['323','325','327'], d:14, h:12, mi:40},
+  {id:'spec',  name:'Спец рисунок',    rooms:['402','404'],       d:17, h:9,  mi:0},
+  {id:'graf',  name:'Граф яз',         rooms:['200','201'],       d:19, h:9,  mi:0},
+  {id:'epgd',  name:'ЭПГД',            rooms:['200','201'],       d:21, h:9,  mi:0},
+  {id:'font',  name:'Шрифт',           rooms:['501','503'],       d:23, h:9,  mi:0},
+].map(e=>({...e, start:new Date(YEAR,11,e.d,e.h,e.mi,0)}));
+const MON=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+const MONS=['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'];
+const WD=['воскресенье','понедельник','вторник','среда','четверг','пятница','суббота'];
+const WDS=['вс','пн','вт','ср','чт','пт','сб'];
+const pad=n=>String(n).padStart(2,'0');
+const EXAM_LEN=3*3600*1000;
+let done={};
+try{done=JSON.parse(localStorage.getItem('winter-session-done')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('winter-session-done',JSON.stringify(done))}catch(e){}};
+const sameDay=(a,b)=>a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate();
+function dayDiff(a,b){const x=new Date(a.getFullYear(),a.getMonth(),a.getDate()),y=new Date(b.getFullYear(),b.getMonth(),b.getDate());return Math.round((y-x)/86400000)}
+function plural(n,a,b,c){const m=n%10,k=n%100;if(m===1&&k!==11)return a;if(m>=2&&m<=4&&(k<10||k>=20))return b;return c}
+function whenText(e){return `${WD[e.start.getDay()][0].toUpperCase()+WD[e.start.getDay()].slice(1)}, ${e.start.getDate()} ${MON[e.start.getMonth()]} · ${pad(e.h)}:${pad(e.mi)}`}
+function render(){
+  const now=new Date();
+  const pending=EXAMS.filter(e=>!done[e.id]&&now<e.start.getTime()+EXAM_LEN);
+  const next=pending[0]||null;
+  const hero=document.getElementById('hero');
+  if(next){
+    const isToday=sameDay(now,next.start);
+    const ms=next.start-now;
+    if(ms>0){
+      const t=Math.floor(ms/1000),d=Math.floor(t/86400),h=Math.floor(t%86400/3600),m=Math.floor(t%3600/60),s=t%60;
+      hero.innerHTML=`<div class="hero ${isToday?'today':''}"><div class="tag"><span class="dot"></span>${isToday?'Сегодня':'Ближайший экзамен'}</div><h2>${next.name}</h2><div class="when">${whenText(next)} · ауд. ${next.rooms.join(', ')}</div><div class="count"><div><b>${d}</b><span>${plural(d,'день','дня','дней')}</span></div><div><b>${pad(h)}</b><span>${plural(h,'час','часа','часов')}</span></div><div><b>${pad(m)}</b><span>мин</span></div><div><b>${pad(s)}</b><span>сек</span></div></div></div>`;
+    }else{
+      hero.innerHTML=`<div class="hero today"><div class="tag"><span class="dot"></span>Идёт сейчас</div><h2>${next.name}</h2><div class="when">Аудитория ${next.rooms.join(', ')} · удачи!</div></div>`;
+    }
+  }else{
+    const all=EXAMS.every(e=>done[e.id]);
+    hero.innerHTML=`<div class="hero"><div class="empty"><div class="big">${all?'🎉':'✅'}</div><h2>${all?'Сессия закрыта!':'Экзамены закончились'}</h2><div class="when">${all?'Все экзамены отмечены как сданные.':'Отметь сданные, чтобы видеть прогресс.'}</div></div></div>`;
+  }
+  document.getElementById('list').innerHTML=EXAMS.map(e=>{
+    const isNext=next&&next.id===e.id,isDone=!!done[e.id],past=!isDone&&now>=e.start.getTime()+EXAM_LEN,dd=dayDiff(now,e.start);
+    let left=isDone?'Сдано ✓':past?'Экзамен прошёл':dd===0?'Сегодня':dd===1?'Завтра':`Через ${dd} ${plural(dd,'день','дня','дней')}`;
+    const badge=isNext?(dd===0?'<span class="badge today">Сегодня</span>':'<span class="badge next">Далее</span>'):(past?'<span class="badge past">Прошёл</span>':'');
+    return `<article class="item ${isDone?'done':''} ${isNext?'next':''} ${past?'past':''}"><div class="date"><div class="d">${e.d}</div><div class="m">${MONS[e.start.getMonth()]}</div><div class="w">${WDS[e.start.getDay()]}</div></div><div class="info"><h4>${e.name}</h4><div class="meta"><span class="chip time">${pad(e.h)}:${pad(e.mi)}</span><span class="chip room">ауд. ${e.rooms.join(' · ')}</span>${badge}</div><div class="left">${left}</div></div><button class="check" data-id="${e.id}" aria-label="Отметить «${e.name}» сданным" aria-pressed="${isDone}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></article>`;
+  }).join('');
+  const n=EXAMS.filter(e=>done[e.id]).length,pct=Math.round(n/EXAMS.length*100);
+  document.getElementById('progText').textContent=`Сдано ${n} из ${EXAMS.length}`;
+  document.getElementById('progPct').textContent=pct+'%';
+  document.getElementById('progBar').style.width=pct+'%';
+}
+function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),1800)}
+document.getElementById('list').addEventListener('click',ev=>{const b=ev.target.closest('.check');if(!b)return;const id=b.dataset.id;if(done[id])delete done[id];else done[id]=true;save();render()});
+document.getElementById('reset').addEventListener('click',()=>{done={};save();render();toast('Отметки сброшены')});
+document.getElementById('copy').addEventListener('click',async()=>{
+  const txt='Расписание зимней сессии\n\n'+EXAMS.map(e=>`${e.d} ${MON[e.start.getMonth()]} (${WDS[e.start.getDay()]}) ${pad(e.h)}:${pad(e.mi)} — ${e.name}, ауд. ${e.rooms.join('/')}`).join('\n');
+  try{await navigator.clipboard.writeText(txt);toast('Скопировано')}catch(e){toast('Не удалось скопировать')}
+});
+render();
+setInterval(render,1000);
+</script>
+</body>
+</html>
