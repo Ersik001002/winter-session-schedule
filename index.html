@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Расписание зимней сессии</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<meta name="theme-color" content="#0d0b1a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
@@ -144,7 +146,13 @@ const pad=n=>String(n).padStart(2,'0');
 const EXAM_LEN=3*3600*1000;
 let done={};
 try{done=JSON.parse(localStorage.getItem('winter-session-done')||'{}')}catch(e){}
-const save=()=>{try{localStorage.setItem('winter-session-done',JSON.stringify(done))}catch(e){}};
+const TG=(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData!==undefined)?Telegram.WebApp:null;
+if(TG){try{TG.ready();TG.expand();TG.setHeaderColor('#0d0b1a');TG.setBackgroundColor('#0d0b1a');if(TG.disableVerticalSwipes)TG.disableVerticalSwipes()}catch(e){}}
+const save=()=>{
+  try{localStorage.setItem('winter-session-done',JSON.stringify(done))}catch(e){}
+  try{if(TG&&TG.CloudStorage&&TG.initData)TG.CloudStorage.setItem('done',JSON.stringify(done))}catch(e){}
+};
+try{if(TG&&TG.CloudStorage&&TG.initData)TG.CloudStorage.getItem('done',(err,v)=>{if(!err&&v){try{done=Object.assign({},JSON.parse(v),done);render()}catch(e){}}})}catch(e){}
 const sameDay=(a,b)=>a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate();
 function dayDiff(a,b){const x=new Date(a.getFullYear(),a.getMonth(),a.getDate()),y=new Date(b.getFullYear(),b.getMonth(),b.getDate());return Math.round((y-x)/86400000)}
 function plural(n,a,b,c){const m=n%10,k=n%100;if(m===1&&k!==11)return a;if(m>=2&&m<=4&&(k<10||k>=20))return b;return c}
